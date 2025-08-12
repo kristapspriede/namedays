@@ -1,0 +1,25 @@
+name: Send Daily Name Day Notification
+
+on:
+  schedule:
+    # Runs at 06:00 UTC, which is 9:00 AM in Riga (EEST).
+    # You can change the '6' to your desired hour in UTC.
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run the notification script
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: python send_notification.py
